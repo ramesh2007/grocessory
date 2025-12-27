@@ -1,0 +1,205 @@
+{
+    "info": {
+        "_postman_id": "whatsapp-grocery-api",
+        "name": "WhatsApp AI Grocery Ordering System",
+        "description": "Test the WhatsApp AI grocery ordering system",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Send Item Request",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"messages\": [\n    {\n      \"from\": \"1234567890\",\n      \"text\": {\n        \"body\": \"I need milk and bread for breakfast\"\n      }\n    }\n  ]\n}"
+                },
+                "url": {
+                    "raw": "http://localhost/groccesor/public/api/whatsapp/webhook",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "path": [
+                        "groccesor",
+                        "public",
+                        "api",
+                        "whatsapp",
+                        "webhook"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "2. Confirm Order (YES)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"messages\": [\n    {\n      \"from\": \"1234567890\",\n      \"text\": {\n        \"body\": \"YES\"\n      }\n    }\n  ]\n}"
+                },
+                "url": {
+                    "raw": "http://localhost/groccesor/public/api/whatsapp/webhook",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "path": [
+                        "groccesor",
+                        "public",
+                        "api",
+                        "whatsapp",
+                        "webhook"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "3. Get Last Reply",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost/groccesor/public/api/whatsapp/reply/1234567890",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "path": [
+                        "groccesor",
+                        "public",
+                        "api",
+                        "whatsapp",
+                        "reply",
+                        "1234567890"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "4. Test Different Items - Rice",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"messages\": [\n    {\n      \"from\": \"9876543210\",\n      \"text\": {\n        \"body\": \"I need basmati rice and eggs\"\n      }\n    }\n  ]\n}"
+                },
+                "url": {
+                    "raw": "http://localhost/groccesor/public/api/whatsapp/webhook",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "path": [
+                        "groccesor",
+                        "public",
+                        "api",
+                        "whatsapp",
+                        "webhook"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "5. Test Multiple Items - Dairy",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"messages\": [\n    {\n      \"from\": \"5555555555\",\n      \"text\": {\n        \"body\": \"Please send me milk, laban, and ice cream\"\n      }\n    }\n  ]\n}"
+                },
+                "url": {
+                    "raw": "http://localhost/groccesor/public/api/whatsapp/webhook",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "path": [
+                        "groccesor",
+                        "public",
+                        "api",
+                        "whatsapp",
+                        "webhook"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "6. Test Snacks - Chips and Pepsi",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"messages\": [\n    {\n      \"from\": \"7777777777\",\n      \"text\": {\n        \"body\": \"I want chips and cola for the party\"\n      }\n    }\n  ]\n}"
+                },
+                "url": {
+                    "raw": "http://localhost/groccesor/public/api/whatsapp/webhook",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "path": [
+                        "groccesor",
+                        "public",
+                        "api",
+                        "whatsapp",
+                        "webhook"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "7. Test No Match Items",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"messages\": [\n    {\n      \"from\": \"8888888888\",\n      \"text\": {\n        \"body\": \"I need pizza and burgers\"\n      }\n    }\n  ]\n}"
+                },
+                "url": {
+                    "raw": "http://localhost/groccesor/public/api/whatsapp/webhook",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "path": [
+                        "groccesor",
+                        "public",
+                        "api",
+                        "whatsapp",
+                        "webhook"
+                    ]
+                }
+            },
+            "response": []
+        }
+    ]
+}
