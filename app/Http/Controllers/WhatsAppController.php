@@ -8,9 +8,17 @@ use App\Models\Order;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use App\Services\WhatsAppService;
 
 class WhatsAppController extends Controller
 {
+    private $whatsAppService;
+
+    public function __construct(WhatsAppService $whatsAppService)
+    {
+        $this->whatsAppService = $whatsAppService;
+    }
+
     /**
      * Receive message from WhatsApp webhook
      */
@@ -283,28 +291,22 @@ Only return the JSON array, no explanations.";
      */
     private function sendWhatsApp($to, $text)
     {
-        // Store message in cache for testing
-        Cache::put("whatsapp_reply_$to", $text, now()->addMinutes(30));
+        $response = $this->whatsAppService->sendMessage($to, $text);
 
-        // In production, uncomment to send actual WhatsApp message:
-        /*
-        Http::withToken(env('WHATSAPP_TOKEN'))
-            ->post("https://graph.facebook.com/v18.0/" . env('WHATSAPP_PHONE_ID') . "/messages", [
-                "messaging_product" => "whatsapp",
-                "to" => $to,
-                "type" => "text",
-                "text" => [
-                    "body" => $text
-                ]
-            ]);
-        */
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Message processed',
-            'reply' => $text,
-            'user' => $to
-        ], 200);
+        if ($response['success']) {
+            return response()->json([
+                'success' => true,
+                'message' => $response['message'],
+                'reply' => $text,
+                'user' => $to
+            ], 200);
+        } else {
+            return response()->json([
+                'success' => false,
+                'message' => $response['message'],
+                'error' => $response['error']
+            ], 500);
+        }
     }
 
     /**
